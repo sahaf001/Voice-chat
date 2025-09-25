@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Translator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Mobile Container -->
+    <div class="mobile-container">
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="status-icons">
+                <div class="notch"></div>
+                <i class="fas fa-signal"></i>
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-battery-three-quarters"></i>
+            </div>
+        </div>
+
+        <!-- Main Translation Screen -->
+        <div class="screen active" id="mainScreen">
+            <div class="header">
+                <div class="language-selector">
+                    <div class="language-item">
+                        <span class="language-name">English</span>
+                        <small class="detect-text">Detect language</small>
+                    </div>
+                    <button class="swap-btn" onclick="swapLanguages()">
+                        <i class="fas fa-exchange-alt"></i>
+                    </button>
+                    <div class="language-item">
+                        <span class="language-name">French</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="translation-area">
+                <div class="input-section">
+                    <div class="language-tag">English (GB)</div>
+                    <div class="text-input" contenteditable="true" placeholder="Enter text to translate">How are you?</div>
+                    <button class="voice-btn" onclick="startVoiceInput()">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </div>
+
+                <div class="output-section">
+                    <div class="language-tag">French (France)</div>
+                    <div class="text-output">Comment allez-vous?</div>
+                    <button class="voice-btn" onclick="playTranslation()">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <!-- Added onclick handlers for action buttons -->
+                <button class="action-btn" onclick="clearText()">Clear</button>
+                <button class="action-btn" onclick="bookmarkTranslation()"><i class="fas fa-bookmark"></i></button>
+                <button class="action-btn" onclick="copyText()"><i class="fas fa-copy"></i></button>
+            </div>
+
+            <div class="bottom-actions">
+                <div class="bottom-row">
+                    <button class="bottom-btn" onclick="showLanguageSelector()">
+                        <i class="fas fa-globe"></i>
+                        <span>Alternative translations</span>
+                    </button>
+                    <button class="bottom-btn" onclick="showDictionary()">
+                        <i class="fas fa-book"></i>
+                        <span>Show dictionary</span>
+                    </button>
+                    <button class="bottom-btn" onclick="rateTranslation()">
+                        <i class="fas fa-star"></i>
+                        <span>Rate translations</span>
+                    </button>
+                </div>
+                
+                <div class="offline-toggle">
+                    <i class="fas fa-wifi-slash"></i>
+                    <span>Offline mode</span>
+                    <label class="switch">
+                        <input type="checkbox" id="offlineMode">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <div class="bottom-nav">
+                <button class="nav-btn active" onclick="showScreen('mainScreen')">
+                    <i class="fas fa-comment"></i>
+                </button>
+                <button class="nav-btn" onclick="startVoiceConversation()">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button class="nav-btn" onclick="showScreen('cameraScreen')">
+                    <i class="fas fa-camera"></i>
+                </button>
+                <button class="nav-btn" onclick="showScreen('phrasebookScreen')">
+                    <i class="fas fa-book-open"></i>
+                </button>
+                <button class="nav-btn" onclick="showScreen('accountScreen')">
+                    <i class="fas fa-user"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Camera Translation Screen -->
+        <div class="screen" id="cameraScreen">
+            <div class="camera-header">
+                <div class="language-selector">
+                    <div class="language-item">
+                        <span class="language-name">English</span>
+                        <small class="detect-text">Detect language</small>
+                    </div>
+                    <button class="swap-btn" onclick="swapLanguages()">
+                        <i class="fas fa-exchange-alt"></i>
+                    </button>
+                    <div class="language-item">
+                        <span class="language-name">Indonesian</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="camera-view">
+                <img src="/placeholder.svg?height=400&width=300" alt="Camera view" class="camera-image">
+                <div class="translation-overlay">
+                    <div class="translated-text">GENTLEMEN</div>
+                    <div class="original-text">Mon - Sun, 7:30am - 12:30am</div>
+                </div>
+            </div>
+
+            <div class="camera-controls">
+                <!-- Added onclick handlers for camera controls -->
+                <button class="camera-btn" onclick="openGallery()"><i class="fas fa-images"></i></button>
+                <button class="camera-btn primary" onclick="capturePhoto()"><i class="fas fa-camera"></i></button>
+                <button class="camera-btn" onclick="shareTranslation()"><i class="fas fa-share"></i></button>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <div class="bottom-nav">
+                <button class="nav-btn" onclick="showScreen('mainScreen')">
+                    <i class="fas fa-comment"></i>
+                </button>
+                <button class="nav-btn" onclick="startVoiceConversation()">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button class="nav-btn active" onclick="showScreen('cameraScreen')">
+                    <i class="fas fa-camera"></i>
+                </button>
+                <button class="nav-btn" onclick="showScreen('phrasebookScreen')">
+                    <i class="fas fa-book-open"></i>
+                </button>
+                <button class="nav-btn" onclick="showScreen('accountScreen')">
+                    <i class="fas fa-user"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Phrasebook Screen -->
+        <div class="screen" id="phrasebookScreen">
+            <div class="header">
+                <h2>Phrasebook</h2>
+            </div>
+
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search" class="search-input">
+            </div>
+
+            <div class="phrasebook-content">
+                <div class="section">
+                    <h3>Your phrasebooks</h3>
+                    <!-- Added onclick handlers for phrasebook items -->
+                    <div class="phrasebook-item" onclick="createNewPhrasebook()">
+                        <button class="add-btn">+</button>
+                        <span>New phrasebook</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="phrasebook-item" onclick="showUserPhrasebook('My Phrasebook #1')">
+                        <span class="phrasebook-title">My Phrasebook #1</span>
+                        <small>12 phrases</small>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="phrasebook-item" onclick="showUserPhrasebook('Saved')">
+                        <span class="phrasebook-title">Saved</span>
+                        <small>4 phrases</small>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Your phrasebooks</h3>
+                    <!-- Fixed phrasebook category onclick handlers -->
+                    <div class="phrasebook-item" onclick="handlePhrasebookClick(this)">
+                        <i class="fas fa-star category-icon"></i>
+                        <div>
+                            <span class="phrasebook-title">Essentials</span>
+                            <small>38 phrases</small>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="phrasebook-item" onclick="handlePhrasebookClick(this)">
+                        <i class="fas fa-plane category-icon"></i>
+                        <div>
+                            <span class="phrasebook-title">While Traveling</span>
+                            <small>34 phrases</small>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="phrasebook-item" onclick="handlePhrasebookClick(this)">
+                        <i class="fas fa-medkit category-icon"></i>
+                        <div>
+                            <span class="phrasebook-title">Help / Medical</span>
+                            <small>28 phrases</small>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="phrasebook-item" onclick="handlePhrasebookClick(this)">
+                        <i class="fas fa-bed category-icon"></i>
+                        <div>
+                            <span class="phrasebook-title">At the Hotel</span>
+                            <small>26 phrases</small>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="phrasebook-item" onclick="handlePhrasebookClick(this)">
+                        <i class="fas fa-utensils category-icon"></i>
+                        <div>
+                            <span class="phrasebook-title">At the Restaurant</span>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <div class="bottom-nav">
+                <button class="nav-btn" onclick="showScreen('mainScreen')">
+                    <i class="fas fa-comment"></i>
+                </button>
+                <button class="nav-btn" onclick="startVoiceConversation()">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button class="nav-btn" onclick="showScreen('cameraScreen')">
+                    <i class="fas fa-camera"></i>
+                </button>
+                <button class="nav-btn active" onclick="showScreen('phrasebookScreen')">
+                    <i class="fas fa-book-open"></i>
+                </button>
+                <button class="nav-btn" onclick="showScreen('accountScreen')">
+                    <i class="fas fa-user"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Account & Settings Screen -->
+        <div class="screen" id="accountScreen">
+            <div class="header">
+                <h2>Account & Settings</h2>
+            </div>
+
+            <div class="account-content">
+                <div class="account-promo">
+                    <h3>Get easy access to your top phrases</h3>
+                    <p>Create a free account and save your top phrases in custom phrasebooks</p>
+                    <!-- Added onclick handler for create account button -->
+                    <button class="create-account-btn" onclick="createAccount()">CREATE AN ACCOUNT</button>
+                </div>
+
+                <div class="account-options">
+                    <!-- Added onclick handlers for all account options -->
+                    <div class="account-item" onclick="signIn()">
+                        <i class="fas fa-plus"></i>
+                        <span>Sign In</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="account-item" onclick="showTranslationHistory()">
+                        <i class="fas fa-history"></i>
+                        <span>Translation history</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="account-item" onclick="showVerbalVaultPro()">
+                        <i class="fas fa-crown"></i>
+                        <span>VerbalVault Pro</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+
+                <div class="preferences">
+                    <h3>Preferences</h3>
+                    <!-- Added onclick handlers for all preference options -->
+                    <div class="account-item" onclick="showOfflineLanguages()">
+                        <i class="fas fa-download"></i>
+                        <span>Offline languages</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="account-item" onclick="showPermissions()">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Permissions</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="account-item" onclick="toggleDarkMode()">
+                        <i class="fas fa-moon"></i>
+                        <span>Darkmode</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <div class="bottom-nav">
+                <button class="nav-btn" onclick="showScreen('mainScreen')">
+                    <i class="fas fa-comment"></i>
+                </button>
+                <button class="nav-btn" onclick="startVoiceConversation()">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button class="nav-btn" onclick="showScreen('cameraScreen')">
+                    <i class="fas fa-camera"></i>
+                </button>
+                <button class="nav-btn" onclick="showScreen('phrasebookScreen')">
+                    <i class="fas fa-book-open"></i>
+                </button>
+                <button class="nav-btn active" onclick="showScreen('accountScreen')">
+                    <i class="fas fa-user"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Language Selector Modal -->
+        <div class="modal" id="languageModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Search Languages</h3>
+                    <button class="close-btn" onclick="closeModal('languageModal')">&times;</button>
+                </div>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search Languages" class="search-input">
+                </div>
+                <div class="language-list">
+                    <div class="section">
+                        <h4>Recently Used</h4>
+                        <div class="language-option">
+                            <img src="/placeholder.svg?height=24&width=24" alt="English" class="flag">
+                            <span>English (GB)</span>
+                        </div>
+                        <div class="language-option">
+                            <img src="/placeholder.svg?height=24&width=24" alt="Korean" class="flag">
+                            <span>Korean</span>
+                        </div>
+                        <div class="language-option">
+                            <img src="/placeholder.svg?height=24&width=24" alt="Filipino" class="flag">
+                            <span>Filipino</span>
+                        </div>
+                    </div>
+                    <div class="section">
+                        <h4>All 102 Languages</h4>
+                        <div class="language-option">
+                            <i class="fas fa-search-location"></i>
+                            <span>Detect Language</span>
+                        </div>
+                        <div class="language-option">
+                            <img src="/placeholder.svg?height=24&width=24" alt="Afrikaans" class="flag">
+                            <span>Afrikaans</span>
+                        </div>
+                        <div class="language-option">
+                            <img src="/placeholder.svg?height=24&width=24" alt="Albanian" class="flag">
+                            <span>Albanian</span>
+                        </div>
+                        <div class="language-option">
+                            <img src="/placeholder.svg?height=24&width=24" alt="Arabic" class="flag">
+                            <span>Arabic (Egypt)</span>
+                        </div>
+                        <div class="language-option">
+                            <img src="/placeholder.svg?height=24&width=24" alt="Arabic" class="flag">
+                            <span>Arabic (Saudi)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Premium Modal -->
+        <div class="modal" id="premiumModal">
+            <div class="modal-content premium-modal">
+                <button class="close-btn" onclick="closeModal('premiumModal')">&times;</button>
+                <h2>Unlock Full Access</h2>
+                <div class="premium-features">
+                    <div class="feature">
+                        <i class="fas fa-comment"></i>
+                        <span>Text translation</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-microphone"></i>
+                        <span>Voice Conversations</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-camera"></i>
+                        <span>Camera translation</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-wifi-slash"></i>
+                        <span>Offline Mode</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-ad"></i>
+                        <span>Ad-free</span>
+                    </div>
+                </div>
+                <div class="pricing">
+                    <p>SUBSCRIBE MONTHLY - 5,99 €</p>
+                </div>
+                <button class="premium-btn">START FREE TRIAL</button>
+                <p class="trial-info">7 day free trial. Auto-renews at 59,99 €/year, no commitment. Cancel anytime</p>
+                <a href="#" class="already-subscribed">Already subscribed?</a>
+                <p class="terms">Read our Terms and Privacy Policy</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
